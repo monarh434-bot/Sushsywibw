@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diamond Fortune Casino</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand-wrap">
+        <img class="brand-logo" src="logo.jpg" alt="Diamond Fortune" />
+        <div>
+          <div class="eyebrow">Telegram Mini App • GitHub Pages</div>
+          <h1>Diamond Fortune</h1>
+          <p class="muted">Black / Silver shell + colorful candy slot</p>
+        </div>
+      </div>
+      <div class="balance-chip">
+        <span>Баланс</span>
+        <strong id="balanceTop">1250.00 USDT</strong>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="screen active scrollable" id="screen-home">
+        <div class="hero glass">
+          <div>
+            <div class="status-pill live">Online Demo</div>
+            <h2>Премиальный чёрно‑серебристый стиль</h2>
+            <p class="muted large">Внутри — яркий candy‑slot на отдельном игровом экране. Остальные вкладки можно листать как обычные экраны приложения.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card glass"><span>Max Win</span><strong>3000x</strong></div>
+            <div class="stat-card glass"><span>Bonus Buy</span><strong>100x Bet</strong></div>
+            <div class="stat-card glass"><span>Free Spins</span><strong>Scatters x4</strong></div>
+            <div class="stat-card glass"><span>Bombs</span><strong>Суммируются</strong></div>
+          </div>
+        </div>
+
+        <div class="games-strip">
+          <button class="game-card glass featured" data-nav="games">
+            <div class="game-art candy-art"></div>
+            <div class="game-copy">
+              <span class="label">Featured Slot</span>
+              <strong>Diamond Bonanza</strong>
+              <small>Sweet-style cluster pays</small>
+            </div>
+          </button>
+          <div class="small-grid">
+            <div class="mini-card glass"><span>Dice</span><strong>Soon</strong></div>
+            <div class="mini-card glass"><span>Mines</span><strong>Soon</strong></div>
+            <div class="mini-card glass"><span>Crash</span><strong>Soon</strong></div>
+            <div class="mini-card glass"><span>Profile</span><strong>@guest</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-games">
+        <div class="slot-view glass">
+          <div class="slot-top">
+            <div>
+              <div class="slot-title-row">
+                <div>
+                  <div class="slot-kicker">Candy Slot</div>
+                  <h3>Diamond Bonanza</h3>
+                </div>
+                <button id="infoBtn" class="ghost-btn small">i</button>
+              </div>
+              <div class="slot-subtitle">Кластеры, тумблы, скаттеры, bonus buy и бомбы‑множители</div>
+            </div>
+            <div class="buy-box">
+              <span>Bonus Buy</span>
+              <button id="buyBonusBtn" class="buy-btn">100x Bet</button>
+            </div>
+          </div>
+
+          <div class="slot-stage">
+            <div class="payline-side glass left-side">
+              <span class="side-label">Bonus</span>
+              <strong id="bonusState">Off</strong>
+              <small id="fsLeft">FS 0</small>
+            </div>
+
+            <div class="board-frame">
+              <div class="reels-header">
+                <div class="meter">
+                  <span>Bet</span>
+                  <strong id="betLabel">1.00</strong>
+                </div>
+                <div class="meter">
+                  <span>Last Win</span>
+                  <strong id="lastWinLabel">0.00</strong>
+                </div>
+                <div class="meter">
+                  <span>Tumble</span>
+                  <strong id="tumbleLabel">0</strong>
+                </div>
+              </div>
+              <div class="board" id="board"></div>
+              <div class="slot-overlay" id="slotOverlay">
+                <div class="overlay-card" id="overlayCard">Good luck!</div>
+              </div>
+              <div class="bomb-tray" id="bombTray"></div>
+            </div>
+
+            <div class="payline-side glass right-side">
+              <span class="side-label">Scatters</span>
+              <strong id="scatterState">0 / 4</strong>
+              <small>Trigger 10 FS</small>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="bet-control glass">
+              <span>Ставка</span>
+              <div class="stepper">
+                <button id="betDown">−</button>
+                <strong id="betDisplay">1.00</strong>
+                <button id="betUp">+</button>
+              </div>
+            </div>
+            <button id="spinBtn" class="spin-btn">Spin</button>
+            <button id="turboBtn" class="ghost-btn">Turbo</button>
+          </div>
+
+          <div class="slot-footer-row">
+            <div class="slot-note glass"><span>Credit</span><strong id="balanceSlot">1250.00</strong></div>
+            <div class="slot-note glass"><span>Max Win</span><strong>3000x</strong></div>
+            <div class="slot-note glass"><span>Bonus Buy</span><strong>100x</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen scrollable" id="screen-wallet">
+        <div class="panel-stack">
+          <div class="wallet-card glass"><span>Available</span><strong id="walletBalance">1250.00 USDT</strong></div>
+          <div class="wallet-card glass"><span>Total Wagered</span><strong id="walletWagered">0.00 USDT</strong></div>
+          <div class="wallet-card glass"><span>Total Won</span><strong id="walletWon">0.00 USDT</strong></div>
+          <div class="wallet-card glass"><span>Last Session</span><strong>Active</strong></div>
+          <div class="wallet-card glass"><span>Payments</span><strong>Demo Mode</strong></div>
+        </div>
+      </section>
+
+      <section class="screen scrollable" id="screen-profile">
+        <div class="profile-card glass">
+          <img class="profile-logo" src="logo.jpg" alt="Diamond Fortune logo" />
+          <h3>Diamond Fortune Player</h3>
+          <p class="muted">Demo profile screen. Сюда дальше можно подвязать Telegram avatar, id, VIP и историю сессий.</p>
+          <div class="profile-tags">
+            <span>Black / Silver UI</span>
+            <span>Sweet-style Slot</span>
+            <span>GitHub Pages</span>
+          </div>
+        </div>
+        <div class="wallet-card glass"><span>Status</span><strong>Regular</strong></div>
+        <div class="wallet-card glass"><span>VIP Progress</span><strong>18%</strong></div>
+        <div class="wallet-card glass"><span>Username</span><strong>@guest</strong></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass-dark">
+      <button class="nav-btn active" data-screen="home">
+        <span class="nav-ico">⌂</span><span>Главная</span>
+      </button>
+      <button class="nav-btn" data-screen="games">
+        <span class="nav-ico">▦</span><span>Игры</span>
+      </button>
+      <button class="nav-btn" data-screen="wallet">
+        <span class="nav-ico">◈</span><span>Кошелёк</span>
+      </button>
+      <button class="nav-btn" data-screen="profile">
+        <span class="nav-ico">☷</span><span>Профиль</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal hidden" id="infoModal">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h4>Инфо по слоту</h4>
+        <button id="closeInfoBtn" class="ghost-btn small">×</button>
+      </div>
+      <ul>
+        <li>Кластеры от 8 одинаковых символов оплачиваются и запускают тумблы.</li>
+        <li>4+ скаттера запускают 10 фриспинов.</li>
+        <li>Во фриспинах могут выпадать бомбы с множителями 2x–100x.</li>
+        <li>Все бомбы одного выигрышного каскада складываются.</li>
+        <li>Bonus Buy стоит 100x от текущей ставки.</li>
+        <li>Максимальный выигрыш за спин ограничен 3000x.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
